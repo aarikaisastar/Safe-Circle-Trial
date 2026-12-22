@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>Scam history — SafeCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="#2F6FB0" stroke-width="2.3"/>
+        <circle cx="24" cy="24" r="15.8" stroke="#3F84C4" stroke-width="2.3"/>
+        <circle cx="24" cy="24" r="10.4" stroke="#60B5F9" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="4" fill="#60B5F9"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">SafeCircle</span>
+        <span class="logo-tagline">Ek shield, poore ghar ke liye.</span>
+      </div>
+    </div>
+    <nav class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="index.html#demo">Check a message</a><a href="history.html">Scam history</a><a href="patterns.html">Scam patterns</a><a href="learn.html">Family learning</a><a href="accessibility.html">Accessibility</a><a href="later.html">Coming later</a></nav>
+    <a href="index.html#demo" class="btn btn-primary nav-cta">Try the demo</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<main class="page"><div class="wrap"><h1>Scam history</h1><p>Checks you chose to save. They stay in this browser. Long numbers are hidden.</p><button class="btn btn-ghost btn-sm" id="clear">Delete all history</button><div id="list"></div></div></main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>SafeCircle</strong> — built by Aarika Jain, Prometheus School, Noida.</p>
+      <p class="disclaimer">This is a working prototype built for a startup workshop. Scam analysis in this demo runs on best-effort AI and rule-based checks — always verify with a phone call to a trusted family member before acting on financial requests.</p>
+    </div>
+    <div class="hint">🔒 History is off unless you choose to save a check.</div>
+  </div>
+</footer>
+
+<script src="common.js"></script>
+<script>SC.menu();function draw(){const h=SC.get('sc_history',[]);document.getElementById('list').innerHTML=h.length?h.map(x=>`<div class="box"><strong>${SC.esc(x.verdict)} (${+x.score}/100)</strong><br><small>${SC.esc(x.date)}</small><p>${SC.esc(x.text)}</p></div>`).join(''):'<p>No saved checks yet. Tick “Save this check” on the home page.</p>'}
+document.getElementById('clear').onclick=()=>{SC.set('sc_history',[]);draw()};draw();</script>
+</body></html>
